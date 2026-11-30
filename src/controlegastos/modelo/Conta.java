@@ -1,21 +1,25 @@
 package controlegastos.modelo;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
+
+import controlegastos.util.UtilFormatacao;
 
 public class Conta implements RegistroTransacoes {
     private Titular titular;
     private List<Transacao> transacoes;
     private BigDecimal saldo;
-    
+
     public Conta(Titular titular) {
         this.titular = titular;
         this.transacoes = new ArrayList<>();
         this.saldo = BigDecimal.ZERO;
     }
 
-    @Override 
+    @Override
     public List<Transacao> getTransacoes() {
         List<Transacao> copia = new ArrayList<>(transacoes);
         return copia;
@@ -25,7 +29,7 @@ public class Conta implements RegistroTransacoes {
         return titular;
     }
 
-    @Override 
+    @Override
     public BigDecimal consultarSaldo() {
         return saldo;
     }
@@ -39,52 +43,93 @@ public class Conta implements RegistroTransacoes {
         return -1;
     }
 
-    @Override 
-    public void inserirTransacao(Transacao transacao){
-        BigDecimal novoSaldo = saldo.add(calcularEfeito(transacao));
-        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0 ) {
-            return;   //saldoInsuficienteException (P3)
+    @Override
+    public void inserirTransacao(Transacao transacao) {
+        BigDecimal novoSaldo = saldo.add(transacao.efeitoNoSaldo());
+        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            return;   
         }
         transacoes.add(transacao);
         this.saldo = novoSaldo;
     }
-    
-    @Override 
+
+    @Override
     public void atualizarTransacao(int id, Transacao transacao) {
         int indice = buscarIndice(id);
         if (indice < 0) {
-            return; //transacao nao encontrada 
+            return;   
         }
         Transacao antiga = transacoes.get(indice);
-        BigDecimal novoSaldo = saldo.subtract(calcularEfeito(antiga)).add(calcularEfeito(transacao));
+        BigDecimal novoSaldo = saldo
+                .subtract(antiga.efeitoNoSaldo())
+                .add(transacao.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            return; //saldoInsuficienteException (P3)
+            return;  
         }
         transacoes.set(indice, transacao);
         this.saldo = novoSaldo;
     }
 
-    @Override 
+    @Override
     public void removerTransacao(int id) {
         int indice = buscarIndice(id);
         if (indice < 0) {
-            return; //transacao nao encontrada (P3)
+            return;   
         }
         Transacao removida = transacoes.get(indice);
-        BigDecimal novoSaldo = saldo.subtract(calcularEfeito(removida));
+        BigDecimal novoSaldo = saldo.subtract(removida.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            return; //(saldoInsuficienteException (P3)
+            return;  
         }
         transacoes.remove(indice);
         this.saldo = novoSaldo;
     }
 
-    private BigDecimal calcularEfeito(Transacao transacao) {
-        if (transacao instanceof Receita) {
-            return transacao.getValor();
-        } 
-        else {
-            return transacao.getValor().negate();
+    @Override
+    public String extrato() {
+        return montarExtrato(t -> true, "completo");
+    }
+
+    @Override
+    public String extrato(CategoriaTransacao categoria) {
+        return montarExtrato(t -> t.getCategoria() == categoria,
+                "categoria " + categoria);
+    }
+
+    @Override
+    public String extrato(LocalDate inicio, LocalDate fim) {
+        return montarExtrato(
+                t -> !t.getData().isBefore(inicio) && !t.getData().isAfter(fim),
+                inicio + " a " + fim);
+    }
+
+    private String montarExtrato(Predicate<Transacao> filtro, String titulo) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("==================== EXTRATO (").append(titulo).append(") - ")
+          .append(titular.getNome()).append(" ====================\n");
+
+        BigDecimal acumulado = BigDecimal.ZERO;
+        for (Transacao t : transacoes) {
+            acumulado = acumulado.add(t.efeitoNoSaldo());
+            if (filtro.test(t)) {
+                sb.append(t.linhaDeExtrato())
+                  .append(String.format(" %14s", UtilFormatacao.moeda(acumulado)))
+                  .append('\n');
+            }
         }
+        sb.append("---------------------------------------------------------------\n");
+        sb.append("SALDO FINAL: R$ ").append(UtilFormatacao.moeda(saldo));
+        return sb.toString();
+    }
+
+    @Override
+    public <T extends Transacao> List<T> filtrarPorTipo(Class<T> tipo) {
+        List<T> resultado = new ArrayList<>();
+        for (Transacao t : transacoes) {
+            if (tipo.isInstance(t)) {
+                resultado.add(tipo.cast(t));
+            }
+        }
+        return resultado;
     }
 }
