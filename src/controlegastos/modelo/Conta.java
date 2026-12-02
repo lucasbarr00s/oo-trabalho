@@ -5,8 +5,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
-
-import controlegastos.util.UtilFormatacao;
+import controlegastos.util.UtilFormatacao;  
+import controlegastos.excecoes.SaldoInsuficienteException;
+import controlegastos.excecoes.TransacaoNaoEncontradaException;
 
 public class Conta implements RegistroTransacoes {
     private Titular titular;
@@ -44,42 +45,42 @@ public class Conta implements RegistroTransacoes {
     }
 
     @Override
-    public void inserirTransacao(Transacao transacao) {
+    public void inserirTransacao(Transacao transacao) throws SaldoInsuficienteException {  
         BigDecimal novoSaldo = saldo.add(transacao.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            return;   
+            throw new SaldoInsuficienteException(this.consultarSaldo(), transacao.getValor());  
         }
         transacoes.add(transacao);
         this.saldo = novoSaldo;
     }
 
     @Override
-    public void atualizarTransacao(int id, Transacao transacao) {
+    public void atualizarTransacao(int id, Transacao transacao) throws TransacaoNaoEncontradaException, SaldoInsuficienteException {  
         int indice = buscarIndice(id);
         if (indice < 0) {
-            return;   
+            throw new TransacaoNaoEncontradaException(id);  
         }
         Transacao antiga = transacoes.get(indice);
         BigDecimal novoSaldo = saldo
                 .subtract(antiga.efeitoNoSaldo())
                 .add(transacao.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            return;  
+            throw new SaldoInsuficienteException(this.consultarSaldo(), transacao.getValor());  
         }
         transacoes.set(indice, transacao);
         this.saldo = novoSaldo;
     }
 
     @Override
-    public void removerTransacao(int id) {
+    public void removerTransacao(int id) throws TransacaoNaoEncontradaException, SaldoInsuficienteException {  
         int indice = buscarIndice(id);
         if (indice < 0) {
-            return;   
+            throw new TransacaoNaoEncontradaException(id);
         }
         Transacao removida = transacoes.get(indice);
         BigDecimal novoSaldo = saldo.subtract(removida.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            return;  
+            throw new SaldoInsuficienteException(this.consultarSaldo(), removida.getValor());  
         }
         transacoes.remove(indice);
         this.saldo = novoSaldo;
