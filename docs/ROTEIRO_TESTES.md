@@ -1,6 +1,6 @@
-﻿# Roteiro de testes — 06/12/2026
+# Roteiro de testes — 06/12/2026
 
-Validacao local do projeto integrado, incluindo as correcoes de integridade dos IDs.
+Base final: commit `3e46099` (main). Entradas detalhadas em `TesteIntegracao.java`; a Main reproduz o enunciado.
 
 | Nº | Caso | Entrada | Resultado esperado | Resultado obtido |
 |---:|---|---|---|---|
@@ -39,5 +39,4 @@ Validacao local do projeto integrado, incluindo as correcoes de integridade dos 
 | 33 | Atualizar ID inexistente | ID -1, despesa válida de 10 | TransacaoNaoEncontradaException; estado intacto | Aprovado |
 | 34 | Inserção repetida não pode duplicar ID | Inserir novamente a mesma receita | Recusar sem alterar estado | Aprovado |
 
-**Resultado: 34/34.** Todos os testes aprovados, incluindo E1-E7 e os testes de integridade dos IDs. Compilacao com JDK 21 usando --release 17. Validacao realizada localmente no Windows.
-
+**Resultado: 34/34.** Todos os casos E1–E7 passaram, incluindo preservação do estado. Os dois testes adicionais de integridade de IDs também passaram. Compilação com JDK 21 usando `--release 17`; validação local no Windows após o merge e nova execução independente em Linux, sobre os 20 arquivos Java conferidos pelos hashes do commit final.
