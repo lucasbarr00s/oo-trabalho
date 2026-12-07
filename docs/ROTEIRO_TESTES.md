@@ -1,6 +1,6 @@
-# Roteiro de testes — 06/12/2026
+﻿# Roteiro de testes — 06/12/2026
 
-Base reconstruída localmente a partir do commit `7c11fc2`. Entradas detalhadas em `TesteIntegracao.java`; a Main reproduz o enunciado.
+Validacao local do projeto integrado, incluindo as correcoes de integridade dos IDs.
 
 | Nº | Caso | Entrada | Resultado esperado | Resultado obtido |
 |---:|---|---|---|---|
@@ -34,9 +34,10 @@ Base reconstruída localmente a partir do commit `7c11fc2`. Entradas detalhadas 
 | 28 | Polimorfismo parametrico: filtro e relatorio | Filtrar receitas/despesas do cenário inicial | Despesas 950,40; receitas 4300; quantidades | Aprovado |
 | 29 | Extrato de conta vazia | Conta vazia | Saldo final zero | Aprovado |
 | 30 | Centavos sem erro de arredondamento | Receitas 0,10 e 0,20 | 0,10 + 0,20 = 0,30 | Aprovado |
-| 31 | ID da atualizacao deve corresponder ao ID solicitado | Atualizar ID da luz com objeto de outro ID | Preservar ID ou rejeitar sem alterar estado | Falhou: Atualizacao alterou identificador existente |
+| 31 | ID da atualizacao deve corresponder ao ID solicitado | Atualizar ID da luz com objeto de outro ID | Preservar ID ou rejeitar sem alterar estado | Aprovado |
 | 32 | Remover ID inexistente | ID -1 | TransacaoNaoEncontradaException; estado intacto | Aprovado |
 | 33 | Atualizar ID inexistente | ID -1, despesa válida de 10 | TransacaoNaoEncontradaException; estado intacto | Aprovado |
-| 34 | Inserção repetida não pode duplicar ID | Inserir novamente a mesma receita | Recusar sem alterar estado | Falhou: inserção repetida alterou a conta ou duplicou ID |
+| 34 | Inserção repetida não pode duplicar ID | Inserir novamente a mesma receita | Recusar sem alterar estado | Aprovado |
 
-**Resultado: 32/34.** Todos os casos E1–E7 passaram, inclusive preservação do estado. Os dois testes adicionais de ID permanecem reprovados. Compilação com JDK 21 usando `--release 17`; execução local sobre os 17 arquivos Java do commit verificados por hash. Não houve execução no servidor do GitHub.
+**Resultado: 34/34.** Todos os testes aprovados, incluindo E1-E7 e os testes de integridade dos IDs. Compilacao com JDK 21 usando --release 17. Validacao realizada localmente no Windows.
+

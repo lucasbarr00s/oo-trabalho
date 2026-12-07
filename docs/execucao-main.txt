@@ -1,19 +1,19 @@
-=== 4.1 - Insercoes ===
+﻿=== 4.1 - Insercoes ===
 ==================== EXTRATO (completo) - Maria Souza ====================
   1  RECEITA  Empresa Alfa Ltda.         SALARIOS              +3.500,00       3.500,00
   2  DESPESA  Companhia de Energia       LUZ                     -180,50       3.319,50
-  3  DESPESA  Supermercado Bom Preço     ALIMENTACAO             -650,00       2.669,50
-  4  RECEITA  João Silva (cliente)       HONORARIOS              +800,00       3.469,50
+  3  DESPESA  Supermercado Bom Preþo     ALIMENTACAO             -650,00       2.669,50
+  4  RECEITA  JoÒo Silva (cliente)       HONORARIOS              +800,00       3.469,50
   5  DESPESA  Operadora Conecta          COMUNICACOES            -119,90       3.349,60
 ---------------------------------------------------------------
 SALDO FINAL: R$ 3.349,60
 
 === 4.2 - Atualizacao e remocao ===
-Saldo apos atualizacao: R$ 3.299,60
+Saldo apos atualizacao: R$á3.299,60
 ==================== EXTRATO (completo) - Maria Souza ====================
   1  RECEITA  Empresa Alfa Ltda.         SALARIOS              +3.500,00       3.500,00
   2  DESPESA  Companhia de Energia       LUZ                     -180,50       3.319,50
-  3  DESPESA  Supermercado Bom Preço     ALIMENTACAO             -700,00       2.619,50
+  3  DESPESA  Supermercado Bom Preþo     ALIMENTACAO             -700,00       2.619,50
   5  DESPESA  Operadora Conecta          COMUNICACOES            -119,90       2.499,60
 ---------------------------------------------------------------
 SALDO FINAL: R$ 2.499,60
@@ -29,25 +29,25 @@ E7 OK: SaldoInsuficienteException - Saldo insuficiente. Saldo disponivel: R$ 249
 
 === Extras - polimorfismo e extratos filtrados ===
 ==================== EXTRATO (categoria ALIMENTACAO) - Maria Souza ====================
-  3  DESPESA  Supermercado Bom Preço     ALIMENTACAO             -700,00       2.619,50
+  3  DESPESA  Supermercado Bom Preþo     ALIMENTACAO             -700,00       2.619,50
 ---------------------------------------------------------------
 SALDO FINAL: R$ 2.499,60
 ==================== EXTRATO (2026-10-01 a 2026-10-01) - Maria Souza ====================
   1  RECEITA  Empresa Alfa Ltda.         SALARIOS              +3.500,00       3.500,00
   2  DESPESA  Companhia de Energia       LUZ                     -180,50       3.319,50
-  3  DESPESA  Supermercado Bom Preço     ALIMENTACAO             -700,00       2.619,50
+  3  DESPESA  Supermercado Bom Preþo     ALIMENTACAO             -700,00       2.619,50
   5  DESPESA  Operadora Conecta          COMUNICACOES            -119,90       2.499,60
 ---------------------------------------------------------------
 SALDO FINAL: R$ 2.499,60
-Despesas: 3; total: R$ 1.000,40
-Maior despesa: #3 DESPESA Supermercado Bom Preço
+Despesas: 3; total: R$á1.000,40
+Maior despesa: #3 DESPESA Supermercado Bom Preþo
 Exemplo de formatacao: 100,00
 
 Excecoes corretas: 7/7
 ==================== EXTRATO (completo) - Maria Souza ====================
   1  RECEITA  Empresa Alfa Ltda.         SALARIOS              +3.500,00       3.500,00
   2  DESPESA  Companhia de Energia       LUZ                     -180,50       3.319,50
-  3  DESPESA  Supermercado Bom Preço     ALIMENTACAO             -700,00       2.619,50
+  3  DESPESA  Supermercado Bom Preþo     ALIMENTACAO             -700,00       2.619,50
   5  DESPESA  Operadora Conecta          COMUNICACOES            -119,90       2.499,60
 ---------------------------------------------------------------
 SALDO FINAL: R$ 2.499,60

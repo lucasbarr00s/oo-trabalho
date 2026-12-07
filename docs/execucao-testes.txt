@@ -1,4 +1,4 @@
-OK    Conta nova
+﻿OK    Conta nova
 OK    4.1 - Cinco insercoes e saldos intermediarios
 OK    4.2 - Atualizacao preserva ID e posicao
 OK    4.2 - Remocao preserva ordem e saldo
@@ -28,9 +28,9 @@ OK    Polimorfismo: sobrecarga e coercao
 OK    Polimorfismo parametrico: filtro e relatorio
 OK    Extrato de conta vazia
 OK    Centavos sem erro de arredondamento
-FALHA ID da atualizacao deve corresponder ao ID solicitado: java.lang.AssertionError: Atualizacao alterou identificador existente
+OK    ID da atualizacao deve corresponder ao ID solicitado
 OK    Remover ID inexistente
 OK    Atualizar ID inexistente
-FALHA Insercao repetida nao pode duplicar ID: java.lang.AssertionError: Insercao repetida alterou a conta ou duplicou ID
+OK    Insercao repetida nao pode duplicar ID
 
-Resultado: 32 aprovados, 2 falhos.
+Resultado: 34 aprovados, 0 falhos.

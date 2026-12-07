@@ -1,4 +1,4 @@
-# Trabalho de Orientação a Objetos — Controle de gastos
+﻿# Trabalho de Orientação a Objetos — Controle de gastos
 
 Sistema de controle financeiro pessoal em Java para gerenciar receitas, despesas e saldo de um titular. Objetivo: aplicar encapsulamento, herança, abstração, interfaces, polimorfismo e exceções.
 
@@ -10,7 +10,7 @@ A revisão de integração está em [docs/diagrama-uml-revisado.png](docs/diagra
 
 ## Requisitos
 
-JDK 17 ou superior; somente biblioteca padrão. Execute na raiz do repositório, após copiar os arquivos deste pacote. Este pacote contém apenas os arquivos da parte 5, não as classes dos demais integrantes.
+JDK 17 ou superior; somente biblioteca padrão. Execute na raiz do repositório.
 
 ### Windows (PowerShell)
 
@@ -37,11 +37,10 @@ A Main reproduz as seções 4.1 a 4.3 do enunciado, incluindo o extrato e sete t
 
 ## Estado de integração (06/12/2026)
 
-Base: `7c11fc236083af3d0b43c384d12931b2e32e67f4`. Compilação com JDK 21 e `--release 17`, Main 7/7 exceções e saldo final R$ 2.499,60. Suíte: 32/34 aprovados. Os 17 arquivos Java da base foram conferidos pelos hashes de blob do GitHub; não houve clone direto por falha de DNS. Dois testes adicionais de unicidade/preservação de ID permanecem reprovados. Consulte `docs/INTEGRACAO.md`. O relatório requer confirmação dos integrantes e revisão final.
+Validacao final: compilacao com JDK 21 e --release 17. Main com 7/7 excecoes corretas e saldo final de R$ 2.499,60. Suite de integracao: 34/34 testes aprovados, sem falhas. Os problemas de integridade dos IDs foram corrigidos e validados.
 
 ## Documentos
 
-- `docs/RELATORIO.pdf`: relatório de cinco páginas para completar com nomes/matrículas e resultados finais.
 - `docs/ROTEIRO_TESTES.md`: expectativas e resultados por caso.
 - `docs/INTEGRACAO.md`: instruções de integração e checklist.
 - `docs/execucao-main.txt` e `docs/execucao-testes.txt`: evidências da execução local.
@@ -49,3 +48,4 @@ Base: `7c11fc236083af3d0b43c384d12931b2e32e67f4`. Compilação com JDK 21 e `--r
 Uso de IA: assistência na preparação da Main, testes, documentação e diagnóstico de integração; o grupo deve revisar, compreender e declarar o uso efetivo no relatório.
 
 A classe auxiliar `Verificador` demonstra acesso de pacote no código de testes, sem expor suas funções na API pública.
+
