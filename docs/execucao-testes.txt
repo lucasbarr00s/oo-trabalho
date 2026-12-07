@@ -1,4 +1,4 @@
-﻿OK    Conta nova
+OK    Conta nova
 OK    4.1 - Cinco insercoes e saldos intermediarios
 OK    4.2 - Atualizacao preserva ID e posicao
 OK    4.2 - Remocao preserva ordem e saldo
