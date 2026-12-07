@@ -46,6 +46,13 @@ public class Conta implements RegistroTransacoes {
 
     @Override
     public void inserirTransacao(Transacao transacao) throws SaldoInsuficienteException {  
+        if (transacao == null) {
+            throw new IllegalArgumentException("A transacao nao pode ser nula.");
+        }
+        if (buscarIndice(transacao.getId()) >= 0) {
+            throw new IllegalArgumentException(
+                    "Ja existe uma transacao com id " + transacao.getId() + " nessa conta.");
+        }
         BigDecimal novoSaldo = saldo.add(transacao.efeitoNoSaldo());
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new SaldoInsuficienteException(this.consultarSaldo(), transacao.getValor());  
@@ -56,9 +63,15 @@ public class Conta implements RegistroTransacoes {
 
     @Override
     public void atualizarTransacao(int id, Transacao transacao) throws TransacaoNaoEncontradaException, SaldoInsuficienteException {  
+        if (transacao == null) {
+            throw new IllegalArgumentException("A transacao nao pode ser nula.");
+        }
         int indice = buscarIndice(id);
         if (indice < 0) {
             throw new TransacaoNaoEncontradaException(id);  
+        }
+        if (transacao.getId() != id) {
+            throw new IllegalArgumentException("A transacao atualizada deve manter o id " + id + ", crie com o construtor que recebe idExistente.");
         }
         Transacao antiga = transacoes.get(indice);
         BigDecimal novoSaldo = saldo
