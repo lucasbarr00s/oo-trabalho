@@ -1,0 +1,29 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", pad=0.22, nodesep=0.35, ranksep=0.45, fontname="DejaVu Sans", fontsize=16, label="Controle de gastos — UML de integração — 06/12/2026", labelloc=t];
+  node [shape=record, fontname="DejaVu Sans", fontsize=9, color="#24354B", style=filled, fillcolor="#F6F8FA", margin="0.10,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#465567", arrowsize=0.75];
+  subgraph cluster_modelo { label="controlegastos.modelo"; color="#A5B4C6"; style=rounded;
+    Registro [label="{«interface» RegistroTransacoes|+ inserirTransacao(t): void\l+ atualizarTransacao(id,t): void\l+ removerTransacao(id): void\l+ consultarSaldo(): BigDecimal\l+ getTransacoes(): List\l+ extrato(): String (3 sobrecargas)\l+ filtrarPorTipo(T): List\l}", fillcolor="#E8F0F8"];
+    Conta [label="{Conta|- titular: Titular\l- transacoes: List\l- saldo: BigDecimal\l|+ Conta(titular)\l+ consultarSaldo(): BigDecimal\l+ getTransacoes(): List\l+ inserir/atualizar/remover\l+ extrato(): String (3 sobrecargas)\l+ filtrarPorTipo(T): List\l- buscarIndice(id): int\l- montarExtrato(filtro,titulo): String\l}"];
+    Titular [label="{Titular|- nome: String\l|+ getNome(): String\l}"];
+    Transacao [label="{«abstract» Transacao|- proximoId: int «static»\l- id: int «final»\l# nome, descricao: String\l# valor: BigDecimal\l# data: LocalDate\l# categoria: CategoriaTransacao\l|+ efeitoNoSaldo(): BigDecimal «abstract»\l+ getTipo(): TipoTransacao «abstract»\l+ linhaDeExtrato(): String\l+ toString(): String\l+ getters\l}",fillcolor="#E8F0F8"];
+    Receita [label="{Receita|+ construtores sobrecarregados\l+ efeitoNoSaldo(): BigDecimal\l+ getTipo(): TipoTransacao\l}"];
+    Despesa [label="{Despesa|+ construtores sobrecarregados\l+ efeitoNoSaldo(): BigDecimal\l+ getTipo(): TipoTransacao\l}"];
+    Relatorio [label="{Relatorio\<T extends Transacao\>|- itens: List\<T\>\l|+ total(): BigDecimal\l+ maior(): T\l+ quantidade(): int\l}"];
+    Categoria [label="{«enum» CategoriaTransacao|- tipo: TipoTransacao «final»\l|+ getTipo(): TipoTransacao\l}"];
+    Tipo [label="{«enum» TipoTransacao|RECEITA\lDESPESA\l}"];
+    Conta -> Registro [style=dashed, arrowhead=empty]; Receita -> Transacao [arrowhead=empty]; Despesa -> Transacao [arrowhead=empty]; Conta -> Titular [arrowhead=none,label="1 — 1"]; Conta -> Transacao [arrowhead=none,label="1 — 0..*"]; Transacao -> Categoria [arrowhead=none,label="1"]; Categoria -> Tipo [arrowhead=none]; Relatorio -> Transacao [style=dashed, label="T"];
+  }
+  subgraph cluster_excecoes {label="controlegastos.excecoes"; color="#A5B4C6"; style=rounded;
+    Base [label="{ControleGastosException|+ (mensagem: String)\l}"];
+    Erros [label="{Subclasses de ControleGastosException|ValorInvalidoException\lNomeInvalidoOuNuloException\lCategoriaNaoDefinidaException\lSaldoInsuficienteException\lTransacaoNaoEncontradaException\l}"];
+    Erros -> Base [arrowhead=empty];
+  }
+  subgraph cluster_val {label="controlegastos.validacao";color="#A5B4C6";style=rounded; Validador [label="{ValidadorTransacao|+ validar(...): void «static»\l}"];}
+  subgraph cluster_util {label="controlegastos.util";color="#A5B4C6";style=rounded; Util [label="{UtilFormatacao|+ moeda(BigDecimal): String «static»\l+ moeda(double): String «static»\l+ comSinal(BigDecimal): String «static»\l}"];}
+  subgraph cluster_app {label="controlegastos.app";color="#A5B4C6";style=rounded; Main [label="{Main|+ main(args): void «static»\l- demonstrar(): boolean «static»\l- estado(conta): List «static»\l- mostrarEstado(...): void «static»\l- demonstrarErro(...): boolean «static»\l}",fillcolor="#E7F5EE"];}
+  subgraph cluster_testes {label="controlegastos.testes";color="#A5B4C6";style=rounded; Testes [label="{TesteIntegracao|+ main(args): void «static»\l- teste(nome,caso): void «static»\l- esperarErro(...): void «static»\l- estado(conta): List «static»\l}",fillcolor="#E7F5EE"];}
+  subgraph cluster_testes { Verificador [label="{Verificador «package»|~ conferir(condicao,mensagem): void «static»\l}",fillcolor="#E7F5EE"]; }
+  Testes -> Verificador [style=dashed];
+  Main -> Registro [style=dashed]; Main -> Relatorio [style=dashed]; Main -> Base [style=dashed]; Testes -> Conta [style=dashed]; Testes -> Base [style=dashed]; Transacao -> Validador [style=dashed]; Validador -> Erros [style=dashed]; Conta -> Base [style=dashed, label="throws subclasses"]; Conta -> Util [style=dashed]; Transacao -> Util [style=dashed];
+}

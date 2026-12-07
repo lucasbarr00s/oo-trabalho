@@ -1,0 +1,36 @@
+﻿OK    Conta nova
+OK    4.1 - Cinco insercoes e saldos intermediarios
+OK    4.2 - Atualizacao preserva ID e posicao
+OK    4.2 - Remocao preserva ordem e saldo
+OK    E1 - Saldo insuficiente
+OK    E2 - Valor negativo
+OK    E3 - Nome vazio
+OK    E4 - Categoria nula
+OK    E5 - Categoria incompativel
+OK    E6 - Remocao recusada
+OK    E7 - Atualizacao recusada
+OK    Valor zero
+OK    Descricao com espacos
+OK    Ordem: nome antes de categoria e valor
+OK    Ordem: categoria antes de valor
+OK    Ordem: valor antes de saldo
+OK    Remover despesa devolve valor
+OK    Saldo pode chegar a zero
+OK    IDs nao reutilizados apos remocao
+OK    Lista retornada nao altera a conta
+OK    Atualizacao invalida preserva conta
+OK    Extrato completo: ordem, valores e saldos acumulados
+OK    Extrato apos atualizacao e remocao
+OK    Extrato por categoria
+OK    Extrato por periodo: limites inclusivos
+OK    Polimorfismo: sobrescrita e inclusao
+OK    Polimorfismo: sobrecarga e coercao
+OK    Polimorfismo parametrico: filtro e relatorio
+OK    Extrato de conta vazia
+OK    Centavos sem erro de arredondamento
+OK    ID da atualizacao deve corresponder ao ID solicitado
+OK    Remover ID inexistente
+OK    Atualizar ID inexistente
+OK    Insercao repetida nao pode duplicar ID
+
+Resultado: 34 aprovados, 0 falhos.
